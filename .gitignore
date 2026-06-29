@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# usage-dashboard: local-only generated files, never secrets themselves,
+# but no reason to commit machine-specific state/config
+usage-dashboard/config.yaml
+usage-dashboard/data/

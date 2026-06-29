@@ -1,0 +1,33 @@
+# Copy to config.yaml and adjust. Secrets (API keys) are read from
+# environment variables, NOT from this file -- see README for where to set
+# them (Keychain-backed env, or your shell profile).
+
+sources:
+  deepseek:
+    enabled: true
+  claude_api:
+    enabled: true
+  claude_pro:
+    enabled: true
+    usage_url: "https://claude.ai/settings/usage"   # NEEDS VERIFICATION
+    pct_selector: "[data-testid='usage-percent']"     # NEEDS VERIFICATION
+    reset_selector: "[data-testid='usage-reset']"      # NEEDS VERIFICATION
+  opencode_keys:
+    enabled: true
+  opencode_go:
+    enabled: true
+    usage_url: "https://opencode.ai/account/usage"   # NEEDS VERIFICATION
+    pct_selector: "[data-testid='usage-percent']"     # NEEDS VERIFICATION
+    reset_selector: "[data-testid='usage-reset']"      # NEEDS VERIFICATION
+
+# Alert thresholds, as a percentage of the relevant budget consumed.
+# subscription sources compare against used_pct; balance/spend sources
+# compare current amount against the budget_usd ceiling below.
+thresholds:
+  warn_pct: 80
+  critical_pct: 95
+
+budgets_usd:
+  deepseek_balance_floor: 5      # alert when remaining balance drops below this
+  claude_api_monthly: 25         # alert when month-to-date spend exceeds warn/critical % of this
+  opencode_keys_monthly: 25
